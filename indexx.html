@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InfraSwift | Enterprise IT Solutions</title>
+    <!-- Bootstrap 5 & Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Google Font: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #ffffff;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        :root {
+            --primary: #2599B6;
+            --primary-dark: #1e40af;
+            --accent: #84B971;
+            --soft-border: rgba(37,153,182,0.15);
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+        }
+
+        /* ── NAVBAR ── */
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(0,97,255,0.08);
+            box-shadow: 0 4px 20px rgba(15,23,42,0.06);
+        }
+        .nav-shell {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 24px;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .brand-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .brand-logo-text strong {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+        .brand-logo-text span {
+            font-size: 0.58rem;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+            flex: 1;
+            justify-content: center;
+        }
+        .nav-menu > li > a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #1e293b;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .nav-menu > li > a:hover {
+            color: var(--primary);
+            background: rgba(37,153,182,0.07);
+        }
+        .nav-menu > li > a i {
+            font-size: 0.6rem;
+            color: #94a3b8;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(37,153,182,0.3);
+            transition: all 0.25s;
+            flex-shrink: 0;
+        }
+        .nav-cta:hover {
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(37,153,182,0.4);
+        }
+
+        .nav-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(0,97,255,0.16);
+            border-radius: 9px;
+            background: #fff;
+            color: var(--text-dark);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Mega Menu */
+        .mega-parent { position: relative; }
+        .mega-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            width: 900px;
+            max-width: 95vw;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(37,153,182,0.15);
+            border-radius: 18px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 20px;
+            opacity: 0;
+            visibility: hidden;
+            box-shadow: 0 20px 60px rgba(15,23,42,0.12);
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+        .mega-menu::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            border-radius: 18px 18px 0 0;
+            background: linear-gradient(90deg, #2599B6, #84B971);
+        }
+        .mega-parent:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .mega-col {
+            border-right: 1px solid rgba(37,153,182,0.1);
+            padding-right: 16px;
+        }
+        .mega-col:last-child { border-right: none; }
+        .mega-col h5 {
+            color: #2599B6;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .mega-col a {
+            display: block;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 5px 0;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .mega-col a:hover {
+            color: #2599B6;
+            padding-left: 6px;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(37,153,182,0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(14,165,233,0.08) 0%, transparent 40%),
+                linear-gradient(135deg, #f8faff 0%, #ffffff 50%, #f0fdf4 100%);
+            padding: 60px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.05;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .hero h1 .gradient-text {
+            background: linear-gradient(110deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            line-height: 1.75;
+            max-width: 500px;
+            margin-bottom: 32px;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+        .btn-primary-hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 14px 26px;
+            border-radius: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(37,153,182,0.3);
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.9rem;
+        }
+        .btn-primary-hero:hover {
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba(37,153,182,0.4);
+        }
+        .btn-outline-hero {
+            background: rgba(255,255,255,0.85);
+            color: var(--text-dark);
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1.5px solid rgba(37,153,182,0.2);
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(15,23,42,0.06);
+        }
+        .btn-outline-hero:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            background: #fff;
+        }
+        .hero-trust {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        /* Hero visual */
+        .hero-visual {
+            position: relative;
+            width: 100%;
+            min-height: 380px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .visual-core {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            animation: floatScene 6s ease-in-out infinite;
+        }
+        @keyframes floatScene {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .platform-scene {
+            position: relative;
+            width: 100%;
+            height: 360px;
+        }
+        .platform-block {
+            position: absolute;
+            left: 50%;
+            top: 55%;
+            width: 200px;
+            height: 130px;
+            transform: translate(-50%, -50%) rotateX(55deg) rotateZ(45deg);
+            background: linear-gradient(145deg, #e8f4ff, #c5deff);
+            border-radius: 20px;
+            box-shadow: 0 20px 0 #4a90d9, 0 32px 0 #2c6bbf, 0 44px 40px rgba(15,23,42,0.2);
+        }
+        .platform-top {
+            position: absolute;
+            left: 50%;
+            top: 26%;
+            width: 120px;
+            height: 120px;
+            transform: translate(-50%, -50%);
+            animation: floatHub 5s ease-in-out infinite;
+        }
+        @keyframes floatHub {
+            0%,100% { transform: translate(-50%, -50%) translateY(0); }
+            50% { transform: translate(-50%, -50%) translateY(-12px); }
+        }
+        .cube-face {
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(148,163,184,0.18);
+        }
+        .cube-top-face {
+            transform: rotateX(58deg) rotateZ(45deg) translateY(-60px);
+            border-radius: 18px;
+            background: linear-gradient(145deg, #fff, #e8f4ff);
+            box-shadow: 0 12px 24px rgba(30,64,175,0.12);
+            display: grid;
+            place-items: center;
+        }
+        .cube-top-face i { font-size: 1.8rem; color: #2599B6; }
+        .cube-front-face {
+            transform: skewY(30deg) translate(-29px,32px);
+            border-radius: 0 0 10px 18px;
+            background: linear-gradient(145deg, #e8f4ff, #c5deff);
+        }
+        .cube-right-face {
+            transform: skewY(-30deg) translate(29px,32px);
+            border-radius: 0 0 18px 10px;
+            background: linear-gradient(145deg, #fff, #d8ecff);
+        }
+
+        .scene-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .scene-node {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 5;
+        }
+        .scene-node .node-badge {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(220,238,255,0.95));
+            border: 1px solid rgba(37,153,182,0.18);
+            box-shadow: 0 10px 25px rgba(15,23,42,0.12);
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        .scene-node span {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #475569;
+            white-space: nowrap;
+        }
+        .cloud-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.95);
+            border: 1px solid rgba(37,153,182,0.14);
+            box-shadow: 0 10px 28px rgba(15,23,42,0.1);
+            font-weight: 800;
+            font-size: 0.78rem;
+            color: var(--text-dark);
+            position: absolute;
+            white-space: nowrap;
+        }
+        .cloud-chip i { color: var(--primary); font-size: 1.1rem; }
+
+        .node-azure { top: 5%; left: 5%; }
+        .node-aws { top: 5%; right: 5%; }
+        .node-dc { top: 52%; left: 0%; }
+        .node-branch { top: 52%; right: 0%; }
+        .node-security { bottom: 10%; left: 10%; }
+        .node-users { bottom: 10%; right: 10%; }
+
+        .info-card {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.95);
+            border: 1px solid rgba(37,153,182,0.12);
+            border-radius: 14px;
+            padding: 14px 18px;
+            min-width: 280px;
+            box-shadow: 0 12px 35px rgba(15,23,42,0.12);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+        }
+        .info-card strong {
+            display: block;
+            font-size: 0.88rem;
+            margin-bottom: 3px;
+        }
+        .info-card span {
+            font-size: 0.74rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        /* ── PARTNERS MARQUEE ── */
+        .trusted-partners {
+            padding: 28px 0;
+            background: #fafcff;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .partners-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .marquee-wrap {
+            overflow: hidden;
+            position: relative;
+            mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+        }
+        .marquee-track {
+            display: flex;
+            align-items: center;
+            gap: 56px;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+        .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-logo {
+            flex-shrink: 0;
+            height: 30px;
+            width: auto;
+            opacity: 0.75;
+            transition: 0.3s;
+            filter: grayscale(30%);
+        }
+        .marquee-logo:hover {
+            opacity: 1;
+            filter: grayscale(0);
+            transform: scale(1.08);
+        }
+
+        /* ── SOLUTIONS HUB ── */
+        .hub-section {
+            padding: 90px 0;
+            background: #f8faff;
+        }
+        .section-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+            font-weight: 900;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+        .solutions-intro-col { max-width: 300px; }
+        .solutions-intro-col h2 {
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+        .solutions-intro-col p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+        .link-arrow {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.2s;
+        }
+        .link-arrow:hover {
+            gap: 12px;
+            color: var(--primary-dark);
+        }
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 24px;
+        }
+        .sol-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 28px 24px;
+            transition: all 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+        .sol-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .sol-card:hover::after {
+            transform: scaleX(1);
+        }
+        .sol-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 16px 40px rgba(37,153,182,0.1);
+            transform: translateY(-4px);
+        }
+        .sol-icon {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 14px;
+            display: block;
+        }
+        .sol-card h5 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .sol-card p {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* ── INDUSTRIES + SUCCESS (EXACT MATCH FROM IMAGE) ── */
+        .industries-section {
+            padding: 90px 0;
+            background: #fff;
+        }
+        .industry-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .ind-card {
+            position: relative;
+            height: 170px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 16px;
+            text-decoration: none;
+            transition: all 0.4s;
+            border: 1px solid rgba(148,163,184,0.12);
+        }
+        .ind-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15,23,42,0.08) 0%, rgba(15,23,42,0.82) 100%);
+            z-index: 2;
+            transition: 0.3s;
+        }
+        .ind-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            transition: transform 0.5s;
+        }
+        .ind-content {
+            position: relative;
+            z-index: 3;
+            color: #fff;
+        }
+        .ind-content i {
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        .ind-content h5 {
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin: 0;
+        }
+        .ind-card:hover img { transform: scale(1.08); }
+        .ind-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(15,23,42,0.15);
+        }
+
+        .story-card {
+            background: #fafcff;
+            border-radius: 20px;
+            padding: 32px 30px 28px;
+            border: 1px solid #e9edf4;
+            transition: 0.3s;
+        }
+        .story-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(37,153,182,0.06);
+        }
+        .story-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 10px;
+        }
+        .story-card h3 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+        .story-card p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        .story-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 22px;
+            margin-bottom: 20px;
+        }
+        .story-stat strong {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+        }
+        .story-stat span {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+            font-weight: 700;
+        }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            background: #0f172a;
+            padding: 50px 0;
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 20px;
+            text-align: center;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .stat-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .stat-item h4 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin: 0;
+        }
+        .stat-item p {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        /* ── ECOSYSTEM ── */
+        .ecosystem-section {
+            padding: 90px 0;
+            background: #fff;
+        }
+        .ecosystem-intro h3 {
+            font-size: clamp(1.7rem, 3vw, 2.4rem);
+            font-weight: 900;
+            margin-bottom: 14px;
+        }
+        .ecosystem-intro p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.75;
+            margin-bottom: 24px;
+        }
+        .eco-grid {
+            display: grid;
+            grid-template-columns: repeat(6,1fr);
+            gap: 16px;
+        }
+        .eco-col {
+            background: #f8faff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px 14px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .eco-col:hover {
+            background: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(37,153,182,0.08);
+            transform: translateY(-4px);
+        }
+        .eco-col h6 {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .eco-logo {
+            height: 32px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 12px;
+            opacity: 0.85;
+            transition: 0.3s;
+        }
+        .eco-col:hover .eco-logo { opacity: 1; }
+
+        /* ── CTA BANNER ── */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+        }
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80') center/cover;
+            opacity: 0.10;
+            mix-blend-mode: overlay;
+        }
+        .cta-banner .container { position: relative; z-index: 2; }
+        .cta-banner h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+        .cta-banner p {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+        .btn-cta-white {
+            background: #fff;
+            color: var(--primary-dark);
+            padding: 15px 28px;
+            border-radius: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .btn-cta-white:hover {
+            background: #f8fafc;
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(0,0,0,0.25);
+            color: var(--primary);
+        }
+        .cta-photo {
+            border-radius: 14px;
+            overflow: hidden;
+            height: 200px;
+        }
+        .cta-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ── FOOTER ── */
+        .site-footer {
+            background: #090e1a;
+            color: #94a3b8;
+            padding: 80px 0 30px;
+            font-size: 0.85rem;
+        }
+        .footer-brand p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+            max-width: 260px;
+            font-size: 0.83rem;
+        }
+        .socials {
+            display: flex;
+            gap: 10px;
+        }
+        .socials a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+        }
+        .socials a:hover {
+            background: var(--primary);
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+        .footer-heading {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 20px;
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.82rem;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: #fff; }
+        .contact-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+        .contact-item i {
+            color: var(--primary);
+            font-size: 0.8rem;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        .footer-bottom {
+            margin-top: 60px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.76rem;
+        }
+        .footer-bottom-links {
+            display: flex;
+            gap: 18px;
+        }
+        .footer-bottom-links a {
+            color: #475569;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-bottom-links a:hover { color: #fff; }
+
+        .back-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 48px;
+            height: 48px;
+            background: #fff;
+            color: var(--primary);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            z-index: 990;
+            box-shadow: 0 8px 24px rgba(15,23,42,0.12);
+            border: 1px solid var(--soft-border);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.35s;
+        }
+        .back-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-top:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-4px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.vis {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: fixed;
+                top: 72px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: #fff;
+                padding: 30px 24px;
+                z-index: 998;
+                overflow-y: auto;
+                gap: 4px;
+            }
+            .site-nav.open .nav-menu { display: flex; }
+            .nav-toggle { display: inline-flex; }
+            .nav-cta { display: none; }
+            .mega-menu {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                display: none;
+                width: 100%;
+                box-shadow: none;
+                border: none;
+                padding: 12px 0;
+                grid-template-columns: 1fr;
+            }
+            .mega-parent.open .mega-menu { display: grid; }
+            .solutions-grid { grid-template-columns: repeat(2,1fr); }
+            .stats-grid { grid-template-columns: repeat(3,1fr); }
+            .eco-grid { grid-template-columns: repeat(3,1fr); }
+            .hero { min-height: auto; padding: 50px 0 40px; text-align: center; }
+            .hero p { margin-left: auto; margin-right: auto; }
+            .hero-ctas { justify-content: center; }
+        }
+        @media (max-width: 768px) {
+            .industry-grid { grid-template-columns: repeat(2,1fr); }
+            .stats-grid { grid-template-columns: repeat(2,1fr); }
+            .eco-grid { grid-template-columns: repeat(2,1fr); }
+            .story-stats { grid-template-columns: repeat(3,1fr); }
+        }
+        @media (max-width: 576px) {
+            .solutions-grid { grid-template-columns: 1fr; }
+            .industry-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .eco-grid { grid-template-columns: repeat(2,1fr); }
+            .story-stats { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="site-nav" id="siteNav">
+    <div class="nav-shell">
+        <a class="brand-logo" href="#">
+            <div class="brand-logo-text">
+                <strong>INFRA SWIFT</strong>
+                <span>Technologies</span>
+            </div>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#">Industries <i class="fas fa-chevron-down"></i></a></li>
+            <li><a href="#">Technologies <i class="fas fa-chevron-down"></i></a></li>
+            <li><a href="#">Success Stories</a></li>
+            <li class="mega-parent">
+                <a href="#" id="megaTrigger">Solutions <i class="fas fa-chevron-down"></i></a>
+                <div class="mega-menu">
+                    <div class="mega-col">
+                        <h5>Cloud Solutions</h5>
+                        <a href="#">Microsoft Azure</a>
+                        <a href="#">AWS</a>
+                        <a href="#">VMware Cloud Foundation</a>
+                    </div>
+                    <div class="mega-col">
+                        <h5>Infrastructure</h5>
+                        <a href="#">VMware vSphere</a>
+                        <a href="#">VMware VCF</a>
+                        <a href="#">Hyper-V</a>
+                        <a href="#">Storage & Backup</a>
+                    </div>
+                    <div class="mega-col">
+                        <h5>Cybersecurity</h5>
+                        <a href="#">SOC Services</a>
+                        <a href="#">Fortinet</a>
+                        <a href="#">MS Security</a>
+                        <a href="#">Endpoint Protection</a>
+                    </div>
+                    <div class="mega-col">
+                        <h5>Networking</h5>
+                        <a href="#">Cisco</a>
+                        <a href="#">Aruba</a>
+                        <a href="#">SD-WAN</a>
+                        <a href="#">Wireless</a>
+                    </div>
+                    <div class="mega-col">
+                        <h5>Managed Services</h5>
+                        <a href="#">24x7 Monitoring</a>
+                        <a href="#">NOC</a>
+                        <a href="#">Helpdesk</a>
+                        <a href="#">Infra Management</a>
+                    </div>
+                </div>
+            </li>
+            <li><a href="#">Resources <i class="fas fa-chevron-down"></i></a></li>
+            <li><a href="#">About Us <i class="fas fa-chevron-down"></i></a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+            <a href="#" class="nav-cta">Talk to an Expert <i class="fas fa-arrow-right"></i></a>
+            <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h1>Build Smarter.<br>Secure Deeper.<br><span class="gradient-text">Scale Limitlessly.</span></h1>
+                <p>InfraSwift Technologies empowers organizations to modernize infrastructure, strengthen security, and drive digital transformation with future-ready solutions and expert guidance.</p>
+                <div class="hero-ctas">
+                    <a href="#" class="btn-primary-hero">Talk to an Expert <i class="fas fa-arrow-right"></i></a>
+                    <a href="#" class="btn-outline-hero">Explore Solutions <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="hero-trust">Trusted by innovative organizations worldwide</div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <div class="visual-core">
+                        <div class="platform-scene">
+                            <svg class="scene-svg" viewBox="0 0 520 380" fill="none">
+                                <defs>
+                                    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#2599B6"/>
+                                        <stop offset="100%" stop-color="#84B971"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M260 195 L100 80" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6 8" opacity="0.8">
+                                    <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="3s" repeatCount="indefinite"/>
+                                </path>
+                                <path d="M260 195 L420 80" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6 8" opacity="0.6">
+                                    <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="4s" repeatCount="indefinite"/>
+                                </path>
+                                <path d="M260 195 L50 200" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6 8" opacity="0.6">
+                                    <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="3.5s" repeatCount="indefinite"/>
+                                </path>
+                                <path d="M260 195 L470 200" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6 8" opacity="0.6">
+                                    <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="4.5s" repeatCount="indefinite"/>
+                                </path>
+                                <path d="M260 195 L100 310" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6 8" opacity="0.7">
+                                    <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="3.2s" repeatCount="indefinite"/>
+                                </path>
+                                <path d="M260 195 L420 310" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6 8" opacity="0.7">
+                                    <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="3.8s" repeatCount="indefinite"/>
+                                </path>
+                            </svg>
+
+                            <div class="platform-block"></div>
+                            <div class="platform-top">
+                                <div class="cube-face cube-front-face"></div>
+                                <div class="cube-face cube-right-face"></div>
+                                <div class="cube-face cube-top-face"><i class="fas fa-diamond"></i></div>
+                            </div>
+
+                            <div class="cloud-chip node-azure" style="background:rgba(255,255,255,0.95);">
+                                <i class="fab fa-microsoft" style="color:#00a2ed;"></i>
+                                <div><strong style="font-size:0.78rem;">Microsoft</strong><small style="display:block;font-size:0.6rem;">Azure</small></div>
+                            </div>
+                            <div class="cloud-chip node-aws">
+                                <div><strong style="font-size:1.1rem;line-height:0.9;font-style:italic;">aws</strong></div>
+                            </div>
+
+                            <div class="scene-node node-dc">
+                                <div class="node-badge"><i class="fas fa-server"></i></div>
+                                <span>Data Centers</span>
+                            </div>
+                            <div class="scene-node node-branch">
+                                <div class="node-badge"><i class="fas fa-building"></i></div>
+                                <span>Branch Offices</span>
+                            </div>
+                            <div class="scene-node node-security">
+                                <div class="node-badge"><i class="fas fa-shield-halved"></i></div>
+                                <span>Security</span>
+                            </div>
+                            <div class="scene-node node-users">
+                                <div class="node-badge"><i class="fas fa-users"></i></div>
+                                <span>Users</span>
+                            </div>
+
+                            <div class="info-card">
+                                <strong id="infoTitle">Microsoft Azure</strong>
+                                <span id="infoCopy">Hybrid Azure architecture for scalable apps, secure workloads, and cloud-ready infrastructure.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ TRUSTED PARTNERS ══ -->
+<section class="trusted-partners">
+    <div class="container">
+        <div class="partners-label">Powered by Technology Leaders</div>
+        <div class="marquee-wrap">
+            <div class="marquee-track" id="marqueeTrack">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="Microsoft">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Vmware.svg" alt="VMware" style="height:24px;">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Dell_Logo.png" alt="Dell">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/6/62/Fortinet_logo.svg" alt="Fortinet">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Red_Hat_Logo_2019.svg/3840px-Red_Hat_Logo_2019.svg.png" alt="Red Hat">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/5/53/Veeam_Logo_Bounce_Oct23.png" alt="Veeam">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="Microsoft">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Vmware.svg" alt="VMware" style="height:24px;">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Dell_Logo.png" alt="Dell">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/6/62/Fortinet_logo.svg" alt="Fortinet">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Red_Hat_Logo_2019.svg/3840px-Red_Hat_Logo_2019.svg.png" alt="Red Hat">
+                <img class="marquee-logo" src="https://upload.wikimedia.org/wikipedia/commons/5/53/Veeam_Logo_Bounce_Oct23.png" alt="Veeam">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ SOLUTIONS HUB ══ -->
+<section class="hub-section">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-3">
+                <div class="solutions-intro-col reveal">
+                    <span class="section-eyebrow">End-to-End Solutions</span>
+                    <h2>Complete Solutions.<br>Measurable Impact.</h2>
+                    <p>From strategy and design to implementation and managed services, we deliver secure, scalable, and future-ready solutions tailored to your business.</p>
+                    <a href="#" class="link-arrow">Explore all solutions <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="solutions-grid reveal">
+                    <div class="sol-card">
+                        <i class="fas fa-cloud sol-icon"></i>
+                        <h5>Cloud Solutions</h5>
+                        <p>Azure, AWS, Hybrid Cloud, VMware Cloud Foundation</p>
+                    </div>
+                    <div class="sol-card">
+                        <i class="fas fa-server sol-icon"></i>
+                        <h5>Infrastructure Modernization</h5>
+                        <p>Datacenter Transformation, Virtualization, Storage & Backup</p>
+                    </div>
+                    <div class="sol-card">
+                        <i class="fas fa-shield-halved sol-icon"></i>
+                        <h5>Cybersecurity</h5>
+                        <p>Zero Trust, SOC, IAM, Threat Protection</p>
+                    </div>
+                    <div class="sol-card">
+                        <i class="fas fa-network-wired sol-icon"></i>
+                        <h5>Networking Solutions</h5>
+                        <p>SD-WAN, Enterprise Networking, Wireless, Network Security</p>
+                    </div>
+                    <div class="sol-card">
+                        <i class="fas fa-headset sol-icon"></i>
+                        <h5>Managed Services</h5>
+                        <p>24/7 Monitoring, Support, IT Operations</p>
+                    </div>
+                    <div class="sol-card">
+                        <i class="fas fa-chart-line sol-icon"></i>
+                        <h5>IT Consulting</h5>
+                        <p>Strategy, Architecture, Digital Transformation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ INDUSTRIES + SUCCESS (EXACT MATCH FROM IMAGE) ══ -->
+<section class="industries-section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <span class="section-eyebrow">Industries We Serve</span>
+                <div class="industry-grid reveal">
+                    <a href="#" class="ind-card">
+                        <img src="https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?auto=format&fit=crop&w=400&q=80" alt="Banking">
+                        <div class="ind-content"><i class="fas fa-building-columns"></i><h5>Banking & Financial Services</h5></div>
+                    </a>
+                    <a href="#" class="ind-card">
+                        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=400&q=80" alt="Healthcare">
+                        <div class="ind-content"><i class="fas fa-heart-pulse"></i><h5>Healthcare</h5></div>
+                    </a>
+                    <a href="#" class="ind-card">
+                        <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80" alt="Government">
+                        <div class="ind-content"><i class="fas fa-landmark"></i><h5>Government</h5></div>
+                    </a>
+                    <a href="#" class="ind-card">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80" alt="Manufacturing">
+                        <div class="ind-content"><i class="fas fa-industry"></i><h5>Manufacturing</h5></div>
+                    </a>
+                    <a href="#" class="ind-card">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=400&q=80" alt="Education">
+                        <div class="ind-content"><i class="fas fa-graduation-cap"></i><h5>Education</h5></div>
+                    </a>
+                    <a href="#" class="ind-card">
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1d704d3?auto=format&fit=crop&w=400&q=80" alt="Retail">
+                        <div class="ind-content"><i class="fas fa-basket-shopping"></i><h5>Retail</h5></div>
+                    </a>
+                </div>
+                <a href="#" class="link-arrow mt-3 d-inline-flex">View all industries <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="story-card reveal">
+                    <span class="story-eyebrow">Featured Success Story</span>
+                    <h3>Hybrid Cloud Transformation <br>Drives 60% Faster Deployment</h3>
+                    <p>We helped a global enterprise modernize their infrastructure with VMware Cloud Foundation and Microsoft Azure, achieving unprecedented agility and efficiency.</p>
+                    <div class="story-stats">
+                        <div class="story-stat"><strong>60%</strong><span>Faster Deployment</span></div>
+                        <div class="story-stat"><strong>45%</strong><span>Reduction in Costs</span></div>
+                        <div class="story-stat"><strong>100%</strong><span>Improved Availability</span></div>
+                    </div>
+                    <a href="#" class="link-arrow">Read the full story <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ STATS BAR ══ -->
+<section class="stats-bar" id="statsBar">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item reveal">
+                <i class="fas fa-rocket"></i>
+                <h4 class="count" data-t="100">0+</h4>
+                <p>Projects Delivered</p>
+            </div>
+            <div class="stat-item reveal">
+                <i class="fas fa-user-tie"></i>
+                <h4 class="count" data-t="50">0+</h4>
+                <p>Enterprise Clients</p>
+            </div>
+            <div class="stat-item reveal">
+                <i class="fas fa-handshake"></i>
+                <h4 class="count" data-t="10">0+</h4>
+                <p>Technology Partners</p>
+            </div>
+            <div class="stat-item reveal">
+                <i class="fas fa-shield-halved"></i>
+                <h4 class="count" data-t="99.9" data-suffix="%">0%</h4>
+                <p>Service Availability</p>
+            </div>
+            <div class="stat-item reveal">
+                <i class="fas fa-headset"></i>
+                <h4 class="count" data-t="24" data-suffix="x7">0x7</h4>
+                <p>Support Coverage</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ ECOSYSTEM ══ -->
+<section class="ecosystem-section">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-3">
+                <div class="ecosystem-intro reveal">
+                    <span class="section-eyebrow">Our Technology Ecosystem</span>
+                    <h3>Partnering with the best to deliver the best.</h3>
+                    <p>We collaborate with world-class technology leaders to provide innovative solutions that drive real results.</p>
+                    <a href="#" class="link-arrow">View all technologies <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="eco-grid reveal">
+                    <div class="eco-col">
+                        <h6>Cloud</h6>
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/a/a8/Microsoft_Azure_Logo.svg" alt="Azure">
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS">
+                    </div>
+                    <div class="eco-col">
+                        <h6>Virtualization</h6>
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Vmware.svg" alt="VMware">
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="Hyper-V">
+                    </div>
+                    <div class="eco-col">
+                        <h6>Security</h6>
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/6/62/Fortinet_logo.svg" alt="Fortinet">
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/d/df/Microsoft_Office_Defender_%282019-present%29.svg" alt="MS Defender" style="max-height:28px;">
+                    </div>
+                    <div class="eco-col">
+                        <h6>Networking</h6>
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco">
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Aruba_Networks_logo.svg/2560px-Aruba_Networks_logo.svg.png" alt="Aruba">
+                    </div>
+                    <div class="eco-col">
+                        <h6>Storage & Backup</h6>
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Dell_Logo.png" alt="Dell">
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/5/53/Veeam_Logo_Bounce_Oct23.png" alt="Veeam">
+                    </div>
+                    <div class="eco-col">
+                        <h6>Operating Systems</h6>
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Red_Hat_Logo_2019.svg/3840px-Red_Hat_Logo_2019.svg.png" alt="Red Hat">
+                        <img class="eco-logo" src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Microsoft_Windows_Server_logo_%282012-2021%29.svg" alt="Windows Server">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<section class="cta-banner">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6 reveal">
+                <h2>Ready to transform your IT environment?</h2>
+                <p>Let our experts help you build a secure, scalable, and future-ready infrastructure.</p>
+            </div>
+            <div class="col-lg-3 reveal">
+                <a href="#" class="btn-cta-white">Schedule a Free Consultation <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="cta-photo">
+                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80" alt="Team">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-brand">
+                    <div style="font-size:1.8rem;font-weight:900;color:#fff;letter-spacing:-0.5px;">INFRA SWIFT</div>
+                    <div style="font-size:0.7rem;font-weight:700;color:#84B971;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;">Technologies</div>
+                    <p>Empowering businesses with innovative IT solutions to secure, scale and accelerate their digital future.</p>
+                    <div class="socials">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <div class="footer-heading">Solutions</div>
+                <ul class="footer-links">
+                    <li><a href="#">Cloud Solutions</a></li>
+                    <li><a href="#">Infrastructure Modernization</a></li>
+                    <li><a href="#">Cybersecurity</a></li>
+                    <li><a href="#">Networking Solutions</a></li>
+                    <li><a href="#">Managed Services</a></li>
+                    <li><a href="#">IT Consulting</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <div class="footer-heading">Industries</div>
+                <ul class="footer-links">
+                    <li><a href="#">Banking & Financial</a></li>
+                    <li><a href="#">Healthcare</a></li>
+                    <li><a href="#">Government</a></li>
+                    <li><a href="#">Manufacturing</a></li>
+                    <li><a href="#">Education</a></li>
+                    <li><a href="#">Retail</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <div class="footer-heading">Company</div>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <div class="footer-heading">Contact</div>
+                <div class="contact-item"><i class="fas fa-phone"></i><span>+92 21 3713 1111</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i><span>info@infraswift.com</span></div>
+                <div class="contact-item"><i class="fas fa-location-dot"></i><span>Suite 501, Business Avenue, Block 6, PECHS, Karachi, Pakistan</span></div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 InfraSwift Technologies. All rights reserved.</div>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></div>
+
+<script>
+    // ── NAV TOGGLE ──
+    const siteNav = document.getElementById('siteNav');
+    const navToggle = document.getElementById('navToggle');
+    navToggle.addEventListener('click', () => {
+        siteNav.classList.toggle('open');
+        const icon = navToggle.querySelector('i');
+        icon.className = siteNav.classList.contains('open') ? 'fas fa-xmark' : 'fas fa-bars';
+    });
+
+    // Mega menu mobile
+    document.getElementById('megaTrigger').addEventListener('click', function(e) {
+        if (window.innerWidth < 992) {
+            e.preventDefault();
+            this.closest('.mega-parent').classList.toggle('open');
+        }
+    });
+
+    // ── SCROLL REVEALS ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) e.target.classList.add('vis');
+        });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // ── COUNTERS ──
+    function animateCounter(el) {
+        if (el.dataset.counted) return;
+        el.dataset.counted = true;
+        const target = parseFloat(el.dataset.t);
+        const suffix = el.dataset.suffix || '';
+        const isFloat = target % 1 !== 0;
+        const dur = 1800;
+        const start = performance.now();
+        function step(now) {
+            const p = Math.min((now - start) / dur, 1);
+            const ease = 1 - Math.pow(1 - p, 3);
+            const val = target * ease;
+            el.textContent = isFloat ? val.toFixed(1) + suffix : Math.floor(val) + (suffix || '+');
+            if (p < 1) requestAnimationFrame(step);
+            else el.textContent = target + (suffix || '+');
+        }
+        requestAnimationFrame(step);
+    }
+
+    const countObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.querySelectorAll('.count').forEach(animateCounter);
+            }
+        });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.stats-bar, .story-card').forEach(s => countObs.observe(s));
+
+    // ── BACK TO TOP ──
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+        backTop.classList.toggle('show', window.scrollY > 400);
+    });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
